@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>გემო - ქართული სამზარეულო</title>
+    <!-- Tailwind CSS CDN (სწრაფი სტილირებისთვის) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome (ხატულებისთვის) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- ჩვენი სპეციალური CSS ფაილი -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Font (ქართული შრიფტისთვის) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- ნავიგაცია (NAV) -->
+    <nav class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-3xl font-extrabold text-orange-700 tracking-wider">გემო (GEMO)</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="scrollToSection('about-section')" class="hidden md:block text-gray-600 hover:text-orange-700 font-medium px-3 py-2 rounded-md transition-colors">ჩვენს შესახებ</button>
+                    <!-- კალათის ღილაკი -->
+                    <button onclick="toggleCart()" class="relative p-2 text-gray-700 hover:text-orange-700 transition-colors">
+                        <i class="fas fa-shopping-basket text-2xl"></i>
+                        <span id="cart-badge" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/4 -translate-y-1/4 bg-red-600 rounded-full hidden">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- მთავარი სექცია (HERO) -->
+    <div class="relative bg-orange-50 overflow-hidden py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-12 lg:gap-8">
+                <div class="sm:text-center md:max-w-2xl md:mx-auto lg:col-span-6 lg:text-left">
+                    <h1 class="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl">
+                        <span class="block xl:inline">ნამდვილი ქართული</span>
+                        <span class="block text-orange-700 xl:inline">გემო და ტრადიცია</span>
+                    </h1>
+                    <p class="mt-3 text-base text-gray-600 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
+                        შეკვეთა მარტივია. აირჩიეთ კერძები, დაამატეთ კალათაში და აჩვენეთ მიმტანს თქვენი არჩევანი.
+                    </p>
+                    <div class="mt-8">
+                        <button onclick="scrollToSection('menu-section')" class="w-full sm:w-auto flex items-center justify-center px-8 py-4 border border-transparent text-base font-medium rounded-xl text-white bg-orange-700 hover:bg-orange-800 shadow-xl transition-colors">
+                            მენიუს ნახვა
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-12 lg:mt-0 lg:col-span-6 flex items-center justify-center">
+                    <div class="h-64 w-full bg-orange-200 rounded-3xl shadow-2xl flex items-center justify-center">
+                         <i class="fas fa-utensils text-9xl text-orange-300 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- მენიუს სექცია (MENU) -->
+    <section id="menu-section" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-gray-900 border-b-4 border-orange-500 inline-block pb-1">კერძების კატეგორიები</h2>
+            </div>
+
+            <!-- კატეგორიის ფილტრები (JS-ით ივსება) -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10" id="category-filters">
+            </div>
+
+            <!-- მენიუს ცხრილი (JS-ით ივსება) -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            </div>
+        </div>
+    </section>
+
+    <!-- ჩვენს შესახებ და მდებარეობის სექცია -->
+    <section id="about-section" class="py-16 bg-gray-50 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-3xl font-bold text-gray-900 mb-8 text-center">ჩვენს შესახებ & მდებარეობა</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- მდებარეობა (გუგლის რუკა) -->
+                <div>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-4">მდებარეობა</h4>
+                    <!-- რუკის iframe (თბილისის მისამართი) -->
+                    <div class="rounded-xl overflow-hidden shadow-2xl">
+                         <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2978.4908977119153!2d44.79257601577717!3d41.70014078278706!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40440c210497573f%3A0x6e9a6503c583f704!2zcnVzdGF2ZWxpIGF2ZSwgMTIsIFRiaWxpc2k!5e0!3m2!1str!2sge!4v1700685600000!5m2!1str!2sge" 
+                            width="100%" 
+                            height="300" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    
+                    <div class="space-y-2 text-gray-600 mt-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-orange-600"></i>
+                            <span>რუსთაველის გამზირი 12, თბილისი</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-orange-600"></i>
+                            <span>ყოველდღე: 10:00 - 23:00</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-orange-600"></i>
+                            <span>+995 32 2 123 456</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- მოკლე აღწერა -->
+                <div>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-4">მოკლე აღწერა</h4>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        "გემო" არის ადგილი, სადაც ტრადიციული ქართული სამზარეულოს საუკეთესო ნიმუშები ერთიანდება თანამედროვე კომფორტთან. ჩვენი მიზანია, თითოეულ სტუმარს შევთავაზოთ დაუვიწყარი კულინარიული მოგზაურობა. ჩვენ ვამზადებთ მხოლოდ ახალი და ადგილობრივი პროდუქტებით.
+                    </p>
+                    <div class="text-yellow-500 flex items-center space-x-1 mt-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        <span class="ml-2 text-gray-700 font-medium">(4.8 / 5 - 1200+ შეფასება)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ქვედა კოლონტიტული (FOOTER) -->
+    <footer class="bg-gray-900 text-white py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>&copy; 2025 "გემო". ყველა უფლება დაცულია.</p>
+            <div class="mt-4 space-x-4">
+                <a href="#" class="text-gray-400 hover:text-orange-500 transition-colors"><i class="fab fa-facebook-f fa-lg"></i></a>
+                <a href="#" class="text-gray-400 hover:text-orange-500 transition-colors"><i class="fab fa-instagram fa-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- კალათის მოდალი (CART MODAL) -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden transition-opacity duration-300" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-gray-900 bg-opacity-75" onclick="toggleCart()"></div>
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md transform transition ease-in-out duration-500 sm:duration-700 bg-white shadow-2xl flex flex-col h-full rounded-l-lg">
+                <div class="flex-1 py-6 overflow-y-auto px-6">
+                    <div class="flex items-start justify-between border-b pb-4">
+                        <h2 class="text-2xl font-bold text-gray-900">თქვენი შეკვეთა</h2>
+                        <button onclick="toggleCart()" class="ml-3 h-7 w-7 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 transition-colors">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="mt-8">
+                        <div class="flow-root">
+                            <ul id="cart-items-list" class="-my-6 divide-y divide-gray-200">
+                                <!-- JS-ით ივსება -->
+                            </ul>
+                        </div>
+                        <!-- ცარიელი კალათის შეტყობინება -->
+                        <div id="empty-cart-msg" class="text-center mt-10">
+                            <i class="fas fa-shopping-basket text-5xl text-gray-300 mb-4"></i>
+                            <p class="text-gray-500 font-medium">კალათა ცარიელია</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 py-6 px-6">
+                    <div class="flex justify-between text-xl font-bold text-gray-900 mb-4">
+                        <p>სულ:</p>
+                        <p id="cart-total" class="text-orange-700">₾0.00</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="clearCart()" class="flex justify-center items-center px-6 py-3 border border-gray-300 shadow-md text-base font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-100 transition-colors">
+                            გასუფთავება
+                        </button>
+                        <button onclick="openWaiterMode()" class="flex justify-center items-center px-6 py-3 border border-transparent shadow-lg text-base font-medium rounded-lg text-white bg-green-600 hover:bg-green-700 transition-colors">
+                            <i class="fas fa-mobile-alt mr-2"></i> მიმტანისთვის
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- მიმტანის რეჟიმის ფენა (WAITER MODE) -->
+    <div id="waiter-modal-overlay" class="p-8">
+        <div class="max-w-2xl mx-auto bg-gray-900 p-8 rounded-xl shadow-2xl">
+            <div class="flex justify-between items-center mb-10 border-b border-gray-700 pb-4">
+                <h2 class="text-4xl font-extrabold text-yellow-400">შეკვეთა #<span id="order-id">0000</span></h2>
+                <button onclick="closeWaiterMode()" class="bg-red-700 text-white px-5 py-2 rounded-full font-bold text-lg hover:bg-red-600 transition-colors">
+                    <i class="fas fa-times"></i> დახურვა
+                </button>
+            </div>
+            
+            <div id="waiter-list" class="space-y-6">
+                <!-- JS-ით ივსება -->
+            </div>
+
+            <div class="mt-12 pt-6 border-t border-gray-700 flex justify-between items-center">
+                <span class="text-2xl text-gray-400">სულ გადასახდელი:</span>
+                <span id="waiter-total" class="text-5xl font-extrabold text-green-400">₾0.00</span>
+            </div>
+            
+            <div class="mt-10 text-center text-gray-500">
+                <p class="text-lg">აჩვენეთ ეს ეკრანი მიმტანს</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- მთავარი JavaScript ფაილი -->
+    <script src="js/app.js"></script>
+</body>
+</html>

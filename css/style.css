@@ -1,0 +1,52 @@
+/* Global Styling */
+body {
+    font-family: 'Noto Sans Georgian', sans-serif;
+    background-color: #FDFBF7; /* Warm white/cream */
+    color: #2D2D2D;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #C05621;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #9C4221;
+}
+
+/* Category Button Active State */
+.category-btn.active {
+    background-color: #C05621;
+    color: white;
+    border-color: #C05621;
+}
+
+/* Food Card Hover Effect (subtle animation) */
+.food-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.food-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Waiter Mode Styles (Dark, high-contrast mobile view) */
+#waiter-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #1a202c; /* Dark background */
+    z-index: 9999;
+    overflow-y: auto;
+    color: white;
+    padding: 2rem;
+}
